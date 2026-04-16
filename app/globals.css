@@ -48,17 +48,27 @@
 }
 
 @keyframes floating {
-  0% {
+  0%, 100% {
     transform: translateY(0px);
   }
-
   50% {
-    transform: translateY(-20px);
+    transform: translateY(-12px);
   }
+}
 
-  100% {
-    transform: translateY(0px);
-  }
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 body {
@@ -66,6 +76,39 @@ body {
   color: var(--foreground);
   overflow-x: hidden;
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Utilities */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animation Utilities */
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+.animate-float {
+  animation: floating 6s ease-in-out infinite;
+}
+
+/* GPU Acceleration Hints */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
 }
 
 /* Glassmorphism Utilities */
@@ -89,6 +132,11 @@ body {
   transform: translateY(-4px) scale(1.01);
   box-shadow: 0 20px 40px -10px color-mix(in srgb, var(--theme-primary) 20%, transparent);
   border-color: color-mix(in srgb, var(--theme-primary) 30%, transparent);
+}
+
+/* Smooth page transitions */
+main {
+  animation: fade-up 0.5s ease-out;
 }
 
 /* Gradient Text Utilities */

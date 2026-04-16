@@ -11,7 +11,6 @@ interface MoodMeterProps {
 }
 
 export default function MoodMeter({ mood, emoji, score }: MoodMeterProps) {
-    // Determine color based on mood
     const getColor = () => {
         if (mood.includes("Greed")) return "text-green-400 drop-shadow-[0_0_15px_rgba(74,222,128,0.5)]";
         if (mood.includes("Fear")) return "text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]";
@@ -23,6 +22,15 @@ export default function MoodMeter({ mood, emoji, score }: MoodMeterProps) {
         if (mood.includes("Fear")) return "from-red-500/20 to-orange-500/5 border-red-500/30";
         return "from-yellow-500/20 to-orange-500/5 border-yellow-500/30";
     };
+
+    const getGlowColor = () => {
+        if (mood.includes("Greed")) return "bg-green-500";
+        if (mood.includes("Fear")) return "bg-red-500";
+        return "bg-yellow-500";
+    };
+
+    // Map score (-20 to +20) to percentage (0% to 100%), clamped
+    const needlePercent = Math.min(Math.max(((score + 20) / 40) * 100, 4), 96);
 
     return (
         <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${getBgGradient()} p-6 border backdrop-blur-sm`}>
@@ -42,23 +50,23 @@ export default function MoodMeter({ mood, emoji, score }: MoodMeterProps) {
                 <div className="relative">
                     {/* Pulsing Glow Background */}
                     <motion.div
-                        className={`absolute inset-0 rounded-full blur-[40px] opacity-40 ${mood.includes("Greed") ? "bg-green-500" : mood.includes("Fear") ? "bg-red-500" : "bg-yellow-500"}`}
+                        className={`absolute inset-0 rounded-full blur-[40px] opacity-40 ${getGlowColor()}`}
                         animate={{ scale: [0.8, 1.2, 0.8], opacity: [0.3, 0.6, 0.3] }}
                         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                     />
 
                     {/* The Emoji */}
                     <motion.div
-                        className="text-7xl relative z-10"
+                        className="text-7xl relative z-10 will-change-transform"
                         animate={{
-                            y: [0, -10, 0],
-                            rotate: [0, 5, -5, 0],
-                            scale: [1, 1.1, 1]
+                            y: [0, -8, 0],
+                            rotate: [0, 4, -4, 0],
+                            scale: [1, 1.08, 1],
                         }}
                         transition={{
                             duration: 4,
                             repeat: Infinity,
-                            ease: "easeInOut"
+                            ease: "easeInOut",
                         }}
                     >
                         {emoji}
@@ -66,27 +74,23 @@ export default function MoodMeter({ mood, emoji, score }: MoodMeterProps) {
                 </div>
             </div>
 
-            {/* Simple Gauge Bar */}
-            <div className="mt-6 h-2 w-full bg-black/40 rounded-full overflow-hidden relative">
-                <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gray-600 z-10" /> {/* Center Marker */}
-
-                {/* Meter Fill */}
-                {/* Mapping score -20 to 20 to percentage 0% to 100% */}
-                <motion.div
-                    className={`h-full rounded-full ${mood.includes("Greed") ? "bg-green-500" : mood.includes("Fear") ? "bg-red-500" : "bg-yellow-500"}`}
-                    initial={{ width: "50%" }}
-                    animate={{
-                        width: `${Math.min(Math.max(((score + 20) / 40) * 100, 10), 90)}%`, // Clamp roughly
-                        x: score < 0 ? 0 : "50%", // If negative, grow from left? No, this is tricky with simple div.
-                    }}
-                // Let's simplify: Just position a dot?
-                />
-            </div>
-            {/* Redo Gauge: A generic gradient bar with a moving indicator is better */}
-            <div className="mt-1 h-1 w-full flex justify-between px-1">
-                <span className="text-[8px] text-red-500 font-bold">FEAR</span>
-                <span className="text-[8px] text-gray-500 font-bold">NEUTRAL</span>
-                <span className="text-[8px] text-green-500 font-bold">GREED</span>
+            {/* Gauge Bar with needle indicator */}
+            <div className="mt-6">
+                <div className="relative h-2 w-full rounded-full overflow-hidden bg-gradient-to-r from-red-500 via-yellow-400 to-green-500">
+                    {/* Needle */}
+                    <motion.div
+                        className="absolute top-0 h-full w-1 bg-white rounded-full shadow-[0_0_6px_rgba(255,255,255,0.8)]"
+                        initial={{ left: "50%" }}
+                        animate={{ left: `${needlePercent}%` }}
+                        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                        style={{ transform: "translateX(-50%)" }}
+                    />
+                </div>
+                <div className="mt-1.5 h-px w-full flex justify-between px-1">
+                    <span className="text-[9px] text-red-400 font-bold uppercase tracking-widest">Fear</span>
+                    <span className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Neutral</span>
+                    <span className="text-[9px] text-green-400 font-bold uppercase tracking-widest">Greed</span>
+                </div>
             </div>
         </div>
     );

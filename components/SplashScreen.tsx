@@ -31,30 +31,31 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
             </div>
 
             <div className="relative z-10 flex flex-col items-center">
-                {/* 3D Logo Container */}
+                {/* 3D Logo Container — entrance only, no snap-back rotation */}
                 <motion.div
-                    initial={{ scale: 0, rotateX: 90 }}
+                    initial={{ scale: 0, opacity: 0, rotateX: 60 }}
                     animate={{
                         scale: stage >= 1 ? 1 : 0,
-                        rotateX: stage >= 1 ? 0 : 90,
-                        rotateY: stage === 1 ? 360 : 0
+                        opacity: stage >= 1 ? 1 : 0,
+                        rotateX: stage >= 1 ? 0 : 60,
                     }}
                     transition={{
                         type: "spring",
-                        stiffness: 100,
-                        damping: 20,
-                        duration: 1.5
+                        stiffness: 120,
+                        damping: 18,
+                        duration: 1.2,
                     }}
-                    className="perspective-1000 mb-8"
+                    className={`perspective-1000 mb-8 will-change-transform ${stage === 1 ? 'animate-spin-slow' : ''}`}
+                    style={{ animationDuration: '2s' }}
                 >
                     <ThreeDLogo />
                 </motion.div>
 
                 {/* Text Reveal */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: stage >= 1 ? 1 : 0, y: stage >= 1 ? 0 : 20 }}
-                    transition={{ delay: 0.5, duration: 0.8 }}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: stage >= 1 ? 1 : 0, y: stage >= 1 ? 0 : 24 }}
+                    transition={{ delay: 0.4, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                     className="text-center"
                 >
                     <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-4 font-display">
@@ -65,7 +66,7 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
                     <motion.p
                         initial={{ opacity: 0 }}
                         animate={{ opacity: stage >= 1 ? 1 : 0 }}
-                        transition={{ delay: 1.2 }}
+                        transition={{ delay: 1.0, duration: 0.6 }}
                         className="text-gray-400 text-lg tracking-widest uppercase font-bold"
                     >
                         The Future of Finance
@@ -77,13 +78,13 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
                     className="mt-12 w-64 h-1 bg-white/10 rounded-full overflow-hidden"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: stage >= 1 ? 1 : 0 }}
-                    transition={{ delay: 1.5 }}
+                    transition={{ delay: 1.3, duration: 0.5 }}
                 >
                     <motion.div
-                        className="h-full bg-gradient-to-r from-primary to-purple-500"
+                        className="h-full bg-gradient-to-r from-primary to-purple-500 rounded-full"
                         initial={{ width: "0%" }}
-                        animate={{ width: stage >= 2 ? "100%" : "30%" }}
-                        transition={{ duration: 2, ease: "easeInOut" }}
+                        animate={{ width: stage >= 2 ? "100%" : "35%" }}
+                        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
                     />
                 </motion.div>
             </div>

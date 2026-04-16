@@ -12,14 +12,22 @@ const container = {
     show: {
         opacity: 1,
         transition: {
-            staggerChildren: 0.1
+            staggerChildren: 0.08,
+            delayChildren: 0.1,
         }
     }
 };
 
 const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
+    hidden: { opacity: 0, y: 24 },
+    show: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.5,
+            ease: [0.22, 1, 0.36, 1],
+        }
+    }
 };
 
 export default function NewsFeed({ newsItems }: NewsFeedProps) {
@@ -27,7 +35,8 @@ export default function NewsFeed({ newsItems }: NewsFeedProps) {
         <motion.div
             variants={container}
             initial="hidden"
-            animate="show"
+            whileInView="show"
+            viewport={{ once: true, margin: "-60px" }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-4"
         >
             {newsItems.map((news) => (

@@ -33,6 +33,7 @@ export default function Navbar() {
             ? "top-0 left-0 w-full px-6 py-2 bg-background border-b border-white/10 shadow-xl shadow-black/80 rounded-none m-0"
             : "top-4 left-0 right-0 max-w-7xl mx-auto px-6 py-4 glass rounded-3xl mx-2 md:mx-auto shadow-lg shadow-black/20 gap-4"
         }`}
+        style={{ willChange: "transform, padding, border-radius, box-shadow" }}
       >
         <div className={`flex items-center gap-6 ${isScrolled ? "gap-4" : ""}`}>
           <ThreeDLogo size={isScrolled ? "w-12 h-12 md:w-16 md:h-16" : "w-16 h-16 md:w-20 md:h-20"} />

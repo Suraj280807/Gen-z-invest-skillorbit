@@ -36,8 +36,10 @@ export default function LearnPage() {
 
                     {/* Topic 1: The Power of SIP */}
                     <motion.section
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-80px" }}
+                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                         className="bg-surface border border-white/10 rounded-3xl p-6 md:p-10 overflow-hidden"
                     >
                         <div className="flex flex-col gap-8">
@@ -63,9 +65,10 @@ export default function LearnPage() {
 
                     {/* Topic 2: Market Cycles */}
                     <motion.section
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-80px" }}
+                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
                         className="bg-surface border border-white/10 rounded-3xl p-6 md:p-10 overflow-hidden"
                     >
                         <div className="flex flex-col md:flex-row-reverse gap-8 items-center">
@@ -103,9 +106,10 @@ export default function LearnPage() {
 
                     {/* Topic 3: Asset Allocation */}
                     <motion.section
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.4 }}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-80px" }}
+                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
                         className="bg-surface border border-white/10 rounded-3xl p-6 md:p-10"
                     >
                         <div className="flex items-center gap-3 mb-6 text-purple-400">
@@ -203,9 +207,10 @@ export default function LearnPage() {
                                 <motion.div
                                     whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.1)" }}
                                     whileTap={{ scale: 0.95 }}
-                                    initial={{ opacity: 0, scale: 0.9 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    transition={{ delay: 0.5 + (idx * 0.05) }}
+                                    initial={{ opacity: 0, y: 16 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.4, ease: "easeOut", delay: 0.03 * idx }}
                                     className="p-4 rounded-xl bg-surface border border-white/10 text-left hover:border-primary/50 transition-colors group cursor-pointer h-full"
                                 >
                                     <span className="text-xs text-gray-500 font-mono mb-2 block">Module {TXT_PIC(idx + 1)}</span>
